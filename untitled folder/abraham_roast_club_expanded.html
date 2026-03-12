@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Abraham Roast Club</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #111827, #020617);
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    .layout {
+      display: flex;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    /* Left content panel */
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .subtitle {
+      color: #9ca3af;
+      margin-bottom: 1.5rem;
+    }
+
+    .hint-line {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-top: 0.3rem;
+      font-style: italic;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 0.8rem;
+      margin: 1.2rem 0 1.5rem 0;
+    }
+
+    .tab {
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(31, 41, 55, 0.6);
+      color: #e5e7eb;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .tab.active {
+      background: #6366f1;
+      border-color: #818cf8;
+    }
+
+    .tab-content.hidden {
+      display: none;
+    }
+
+    /* Right side big pixel art */
+    .pixel-wrapper {
+      width: 380px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .pixel-wrapper img {
+      width: 100%;
+      border-radius: 1.2rem;
+      border: 3px solid rgba(148, 163, 184, 0.4);
+      image-rendering: pixelated;
+    }
+
+    /* Random Joke Section */
+    .random-card {
+      background: rgba(31, 41, 55, 0.9);
+      border-radius: 1rem;
+      padding: 1rem;
+      margin: 1rem 0;
+      border: 1px dashed rgba(129, 140, 248, 0.7);
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: #6366f1;
+      color: white;
+      font-size: 0.9rem;
+      margin-top: 0.6rem;
+    }
+
+    /* Joke grid */
+    .joke-grid {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+
+    .joke {
+      background: rgba(31, 41, 55, 0.95);
+      padding: 0.9rem 1rem;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(75, 85, 99, 0.8);
+    }
+
+    /* Mobile stacking */
+    @media (max-width: 850px) {
+      .layout {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .pixel-wrapper {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="layout">
+
+    <!-- LEFT SIDE (Roasts + Buttons) -->
+    <main class="card">
+      <h1>The Official Abraham Roast Page</h1>
+      <p class="subtitle">
+        All jokes are friendly. If you’re not laughing… that’s a skill issue.
+      </p>
+
+      <!-- Tabs -->
+      <div class="tab-bar">
+        <button class="tab active" data-target="abraham-panel">Abraham</button>
+        <button class="tab" data-target="samuel-panel">Samuel</button>
+      </div>
+
+      <!-- ABRAHAM TAB -->
+      <div id="abraham-panel" class="tab-content">
+        <!-- Random Joke Generator -->
+        <div class="random-card">
+          <h3>Random Abraham Roast</h3>
+          <p id="random-joke">Loading…</p>
+          <button id="random-btn" class="btn">New Roast 🔁</button>
+          <p class="hint-line">
+            There are more roasts than Abraham will ever see. Keep clicking and pray you don’t find the last one.
+          </p>
+        </div>
+        <!-- Submit a Roast -->
+        <div class="random-card">
+          <h3>Submit a Roast</h3>
+          <input id="new-roast" placeholder="Write a new roast..." style="width:100%; padding:8px; margin-top:5px;">
+          <button id="add-roast" class="btn">Add Roast</button>
+          <p class="hint-line">Add your own roast to the page. Make it savage.</p>
+        </div>
+
+
+        <!-- Joke List (only a sample, not all of them) -->
+        <h3>Discovered Abraham Violations (so far)</h3>
+        <section class="joke-grid">
+          <div class="joke">Abraham is the only person who can be late when he’s already inside the building.</div>
+          <div class="joke">Abraham says “Wait, let me explain” before every sentence… even when no one asked.</div>
+          <div class="joke">If procrastination was a sport, Abraham would go pro—tomorrow.</div>
+          <div class="joke">Abraham replies so slow your messages start aging like fine wine.</div>
+          <div class="joke">Abraham’s Wi-Fi connects faster than his brain in the morning.</div>
+          <div class="joke">Abraham walks into a room, forgets why, and accepts his new side quest.</div>
+          <div class="joke">If confidence had a loading bar, Abraham’s would freeze at 99%.</div>
+          <div class="joke">Abraham’s selfies look like he’s trying to remember if he locked the door.</div>
+          <div class="joke">Abraham says “I’m on my way” while still hunting for his shoes.</div>
+          <div class="joke">Group chats fear the moment Abraham replies to everything at once.</div>
+          <div class="joke">Abraham opens his phone and instantly forgets what he was doing.</div>
+          <div class="joke">Abraham’s “5 minutes” has never existed in real time.</div>
+        </section>
+      </div>
+
+      <!-- SAMUEL TAB -->
+      <div id="samuel-panel" class="tab-content hidden">
+        <h3>The Official Samuel Roast Page</h3>
+        <p class="subtitle">
+          Equal opportunity roasting. Nobody is safe, not even Samuel.
+        </p>
+
+        <div class="random-card">
+          <h3>Random Samuel Roast</h3>
+          <p id="samuel-joke">Click the button to begin his humiliation.</p>
+          <button id="samuel-btn" class="btn">Roast Samuel 🔥</button>
+          <p class="hint-line">
+            If Samuel starts crying, that’s character development.
+          </p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT SIDE (BIG PIXEL ART, TOGGLES) -->
+    <div class="pixel-wrapper">
+      <img id="pixel-art" src="abraham_pixel.png" alt="Abraham Pixel Art">
+    </div>
+
+  </div>
+
+  <script>
+    // Abraham roasts for random generator
+    const jokes = [
+      "Abraham is the only person who can be late when he’s already inside.",
+      "Abraham looks like he says 'Wait, let me explain' before every sentence.",
+      "If procrastination was a sport, Abraham would go pro after this nap.",
+      "Abraham replies so slow your messages start collecting dust.",
+      "Abraham’s Wi-Fi connects faster than his brain does.",
+      "Abraham walks into a room, forgets why, and just improvises.",
+      "If confidence had a loading bar, Abraham’s would freeze at 99%.",
+      "Abraham’s selfies look like he’s questioning reality.",
+      "Abraham is the type to say 'I’m on my way' while still in bed.",
+      "Abraham’s attention span has the battery life of a cheap Android.",
+      "Abraham opens his phone and immediately forgets what he wanted.",
+      "Abraham’s ‘5 minutes’ is equal to 37 human minutes.",
+      "Abraham looks like he buffers before answering questions.",
+      "If vibes were homework, Abraham would turn them in at 11:59 PM.",
+      "Abraham is the final boss of ‘I’ll do it later.’",
+      "Abraham reads a text, answers it in his head, and then disappears like he actually replied.",
+      "Abraham’s alarm clock hits snooze on him.",
+      "Abraham sees ‘low battery’ and relates emotionally.",
+      "Abraham would miss a Zoom call that was scheduled just to remind him about the Zoom call.",
+      "Abraham opens the fridge, forgets what he wanted, and grabs vibes instead.",
+      "Abraham’s Google search history is 90% ‘what was I just thinking about.’",
+      "Abraham says 'one more episode' knowing full well it’s a lie.",
+      "Abraham is the type to start a story, forget the middle, and still expect you to keep up.",
+      "Abraham would get lost following GPS in his own neighborhood.",
+      "Abraham’s desk looks like his brain: everything important is under a random pile.",
+      "Abraham hears ‘this will be on the test’ and immediately stops listening.",
+      "Abraham charges his phone more than he charges his life choices.",
+      "Abraham is the only person who can lose his train of thought on a straight track.",
+      "Abraham stares at the ‘Are you still watching?’ screen like it’s judging him personally.",
+      "Abraham would show up late to his own surprise party.",
+      "Abraham’s typing bubbles show up, then vanish, like his motivation.",
+      "Abraham treats due dates like side quests.",
+      "Abraham’s idea of multitasking is forgetting two things at once.",
+      "Abraham bookmarks things just to never look at them again.",
+      "Abraham hears “focus up” and immediately starts thinking about something else."
+    ];
+
+    const randomJokeElement = document.getElementById("random-joke");
+    const randomBtn = document.getElementById("random-btn");
+
+    function showRandomJoke() {
+      const index = Math.floor(Math.random() * jokes.length);
+      randomJokeElement.textContent = jokes[index];
+    }
+
+    // Samuel roasts
+    const samuelJokes = [
+      "Samuel looks like he loses arguments with loading screens.",
+      "Samuel says 'trust me' right before the worst decisions.",
+      "Samuel is the reason Wi-Fi keeps asking 'Are you still there?'",
+      "Samuel charges his phone more than his ambitions.",
+      "Samuel looks like he sneezes in 4K but thinks in 240p.",
+      "Samuel would lose a staring contest with a buffering icon.",
+      "Samuel opens his notes app just to forget why he opened it.",
+      "Samuel’s ‘I’ll be there soon’ is legally considered fiction.",
+      "Samuel laughs at messages he still hasn’t replied to.",
+      "Samuel treats alarms like suggestions, not warnings."
+    ];
+
+    const samuelJokeEl = document.getElementById("samuel-joke");
+    const samuelBtn = document.getElementById("samuel-btn");
+
+    function showSamuelJoke() {
+      const idx = Math.floor(Math.random() * samuelJokes.length);
+      samuelJokeEl.textContent = samuelJokes[idx];
+    }
+
+    // Tabs + pixel art toggle
+    const tabs = document.querySelectorAll(".tab");
+    const tabContents = document.querySelectorAll(".tab-content");
+    const pixelImg = document.getElementById("pixel-art");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        // remove active from all tabs
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        // hide all tab contents
+        tabContents.forEach(sec => sec.classList.add("hidden"));
+
+        // show selected
+        const targetId = tab.getAttribute("data-target");
+        const target = document.getElementById(targetId);
+        if (target) target.classList.remove("hidden");
+
+        // swap pixel art based on tab
+        if (targetId === "abraham-panel") {
+          pixelImg.src = "abraham_pixel.png";
+          pixelImg.alt = "Abraham Pixel Art";
+        } else if (targetId === "samuel-panel") {
+          pixelImg.src = "samuel_pixel.png";
+          pixelImg.alt = "Samuel Pixel Art";
+        }
+      });
+    });
+
+    // Initial setup
+    window.addEventListener("load", () => {
+      showRandomJoke();        // first Abraham roast
+      // optional: preload Samuel roast
+      // showSamuelJoke();
+      pixelImg.src = "abraham_pixel.png";
+      pixelImg.alt = "Abraham Pixel Art";
+    });
+
+    // Button listeners
+    if (randomBtn) {
+      randomBtn.addEventListener("click", showRandomJoke);
+    }
+    if (samuelBtn) {
+      samuelBtn.addEventListener("click", showSamuelJoke);
+    }
+  
+    // Submit a Roast feature
+    const newRoastInput = document.getElementById("new-roast");
+    const addRoastBtn = document.getElementById("add-roast");
+    const jokeGrid = document.querySelector(".joke-grid");
+
+    if (addRoastBtn) {
+      addRoastBtn.addEventListener("click", () => {
+        const text = newRoastInput.value.trim();
+        if (text !== "") {
+          const newJoke = document.createElement("div");
+          newJoke.className = "joke";
+          newJoke.textContent = text;
+          jokeGrid.appendChild(newJoke);
+          jokes.push(text);
+          newRoastInput.value = "";
+        }
+      });
+    }
+
+</script>
+
+</body>
+</html>
